@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim</title>
+  <link rel="stylesheet" href="css/still.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.svg" alt="Spor Takip logosu" width="150">
+    <h1>FitOl Uygulaması</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="programlar.html">Programlarım</a></li>
+        <li><a href="hareketler.html">Egzersizler</a></li>
+        <li><a href="program-ekle.html">Program Oluştur</a></li>
+        <li><a href="iletisim.html" class="aktif">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="kutu">
+      <h2>İletişim ve Geri Bildirim</h2>
+      <p>Görüş ve önerilerinizi bizimle paylaşın.</p>
+
+      <p id="basari-mesaji" class="basari gizli">Geri bildiriminiz için teşekkürler!</p>
+
+      <form id="iletisim-formu" class="alt-alta-form" novalidate>
+        <div class="form-grup">
+          <label for="ad">Ad Soyad</label>
+          <input type="text" id="ad">
+          <span class="hata" id="ad-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="eposta">E-posta</label>
+          <input type="text" id="eposta">
+          <span class="hata" id="eposta-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="konu">Konu</label>
+          <select id="konu">
+            <option value="">Seçiniz</option>
+            <option>Öneri</option>
+            <option>Hata bildirimi</option>
+            <option>Teşekkür</option>
+            <option>Diğer</option>
+          </select>
+          <span class="hata" id="konu-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="mesaj">Mesajınız</label>
+          <textarea id="mesaj" rows="5"></textarea>
+          <span class="hata" id="mesaj-hata"></span>
+        </div>
+
+        <button type="submit" class="buton">Gönder</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/iletisim.js"></script>
+</body>
+</html>

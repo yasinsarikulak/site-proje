@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Oluştur</title>
+  <link rel="stylesheet" href="css/still.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.svg" alt="Spor Takip logosu" width="150">
+    <h1>FitOl Uygulaması</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="programlar.html">Programlarım</a></li>
+        <li><a href="hareketler.html">Egzersizler</a></li>
+        <li><a href="program-ekle.html" class="aktif">Program Oluştur</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="kutu">
+      <h2>Egzersiz Ekle</h2>
+      <form id="egzersiz-formu">
+        <div class="form-grup">
+          <label for="gun">Gün</label>
+          <select id="gun" name="gun" required>
+            <option value="">Seçiniz</option>
+            <option>Pazartesi</option>
+            <option>Salı</option>
+            <option>Çarşamba</option>
+            <option>Perşembe</option>
+            <option>Cuma</option>
+            <option>Cumartesi</option>
+            <option>Pazar</option>
+          </select>
+        </div>
+
+        <div class="form-grup">
+          <label for="egzersiz">Egzersiz adı</label>
+          <select id="egzersiz" name="egzersiz" required>
+            <option value="">Seçiniz</option>
+            <option>Barbell Bench Press</option>
+            <option>Lat Pulldown</option>
+            <option>Barbell Squat</option>
+            <option>Dumbbell Shoulder Press</option>
+            <option>Barbell Curl</option>
+            <option>Cable Pushdown</option>
+            <option>Plank</option>
+          </select>
+        </div>
+
+
+        <div class="form-grup">
+          <label for="set">Set sayısı</label>
+          <input type="number" id="set" name="set" min="1" max="20" required>
+        </div>
+
+        <div class="form-grup">
+          <label for="tekrar">Tekrar sayısı</label>
+          <input type="number" id="tekrar" name="tekrar" min="1" max="100" required>
+        </div>
+
+        <button type="submit" class="buton">Egzersizi ekle</button>
+      </form>
+    </section>
+
+    <section class="kutu">
+      <h2>Eklenen Egzersizler</h2>
+      <div class="tablo-sarmal">
+        <table id="egzersiz-tablosu">
+          <thead>
+            <tr>
+              <th>Gün</th>
+              <th>Egzersiz</th>
+              <th>Kas Grubu</th>
+              <th>Set</th>
+              <th>Tekrar</th>
+            </tr>
+          </thead>
+          <tbody id="egzersiz-listesi">
+            <tr id="bos-satir">
+              <td colspan="5">Henüz egzersiz eklemediniz. Yukarıdaki formu doldurun.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/program-ekle.js"></script>
+</body>
+</html>
