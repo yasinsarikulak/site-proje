@@ -1,5 +1,4 @@
-// Programlarım sayfası: egzersizleri listeler, düzenler ve siler.
-// Ortak fonksiyonlar ortak.js dosyasında.
+
 
 var tablo = document.getElementById("program-listesi");
 var bosSatir = document.getElementById("bos-satir");
@@ -9,21 +8,17 @@ var iptalButonu = document.getElementById("iptal-butonu");
 
 var program = programOku();
 
-// Şu an düzenlenen egzersizin id'si (yoksa null)
 var duzenlenenId = null;
 
-// Tabloyu yeniden çizer (Düzenle ve Sil butonlarıyla birlikte)
 function tabloyuYenile() {
   listeyiCiz(tablo, program, bosSatir, egzersizSil, egzersizDuzenle);
 }
 
-// Düzenleme formunu gizler
 function formuKapat() {
   duzenleKutusu.className = "kutu gizli";
   duzenlenenId = null;
 }
 
-// SİLME: Sil butonuna basılınca çalışır
 function egzersizSil(id) {
   var onay = confirm("Bu egzersizi silmek istiyor musunuz?");
 
@@ -31,7 +26,6 @@ function egzersizSil(id) {
     return;
   }
 
-  // Silinecek egzersiz hariç diğerlerini yeni listeye koy
   var yeniListe = [];
   for (var i = 0; i < program.length; i++) {
     if (program[i].id != id) {
@@ -42,7 +36,6 @@ function egzersizSil(id) {
   program = yeniListe;
   programKaydet(program);
 
-  // Silinen egzersiz düzenleniyorsa formu kapat
   if (duzenlenenId == id) {
     formuKapat();
   }
@@ -50,7 +43,6 @@ function egzersizSil(id) {
   tabloyuYenile();
 }
 
-// GÜNCELLEME 1. adım: Düzenle butonuna basılınca egzersiz bilgileri forma doldurulur
 function egzersizDuzenle(id) {
   for (var i = 0; i < program.length; i++) {
     if (program[i].id == id) {
@@ -66,7 +58,6 @@ function egzersizDuzenle(id) {
   duzenleKutusu.scrollIntoView();
 }
 
-// GÜNCELLEME 2. adım: Kaydet butonuna basılınca egzersiz güncellenir
 duzenleFormu.addEventListener("submit", function (olay) {
   olay.preventDefault();
 
@@ -85,8 +76,6 @@ duzenleFormu.addEventListener("submit", function (olay) {
   formuKapat();
 });
 
-// İptal butonu formu kapatır
 iptalButonu.addEventListener("click", formuKapat);
 
-// Sayfa açılınca tabloyu çiz
 tabloyuYenile();
