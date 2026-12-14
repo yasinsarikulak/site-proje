@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitOl - Antrenman Takip</title>
+  <link rel="stylesheet" href="css/still.css">
+</head>
+<body>
+
+  <header>
+    <img src="img/logo.svg" alt="FitOl logosu" width="150">
+    <h1>FitOl Uygulaması</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
+        <li><a href="programlar.html">Programlarım</a></li>
+        <li><a href="hareketler.html">Egzersizler</a></li>
+        <li><a href="program-ekle.html">Program Oluştur</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tanitim" class="hero">
+      <h2>Antrenmanını planla, <span class="hero-vurgu">gelişimini takip et</span></h2>
+      <p>Kendi haftalık spor programını oluştur, egzersizlerin set ve tekrar sayılarını kaydet. Her şey hesabında saklanır.</p>
+      <div class="hero-butonlar">
+        <a href="kayit.html" id="hero-buton" class="buton">Hemen Kayıt Ol</a>
+        <a href="hareketler.html" class="buton buton-acik">Egzersizleri Gör</a>
+      </div>
+    </section>
+
+    <section id="istatistik" class="kutu">
+      <h2>Özet</h2>
+      <p id="istatistik-mesaj"></p>
+      <div id="istatistik-kutular" class="istatistik-izgara gizli">
+        <div class="istatistik-kutusu">
+          <span class="sayi" id="stat-egzersiz">0</span>
+          <span class="etiket">Egzersiz</span>
+        </div>
+        <div class="istatistik-kutusu">
+          <span class="sayi" id="stat-gun">0</span>
+          <span class="etiket">Antrenman günü</span>
+        </div>
+        <div class="istatistik-kutusu">
+          <span class="sayi" id="stat-set">0</span>
+          <span class="etiket">Toplam set</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler">
+      <h2 class="bolum-baslik">Neler Yapabilirsiniz?</h2>
+      <div class="kart-izgara">
+        <div class="ozellik-karti">
+          <span class="ikon">📅</span>
+          <h3>Program Oluştur</h3>
+          <p>Gün, egzersiz, set ve tekrar bilgisiyle kendi antrenman programını hazırla.</p>
+        </div>
+        <div class="ozellik-karti">
+          <span class="ikon">📖</span>
+          <h3>Egzersiz Rehberi</h3>
+          <p>7 temel hareketin açıklamasını, hedef kaslarını ve görsellerini incele.</p>
+        </div>
+        <div class="ozellik-karti">
+          <span class="ikon">✏️</span>
+          <h3>Düzenle ve Takip Et</h3>
+          <p>Programını istediğin zaman güncelle ya da sil. Verilerin hesabına özel kaydedilir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="onizleme">
+      <h2 class="bolum-baslik">Popüler Egzersizler</h2>
+      <div class="kart-izgara">
+        <a href="hareketler.html" class="onizleme-karti">
+          <div class="onizleme-resim">
+            <img src="img/bench-press.jpg" alt="Barbell Bench Press" loading="lazy">
+          </div>
+          <h3>Barbell Bench Press</h3>
+          <p>Göğüs &middot; 4 Set x 8-10 Tekrar</p>
+        </a>
+        <a href="hareketler.html" class="onizleme-karti">
+          <div class="onizleme-resim">
+            <img src="img/squat.jpg" alt="Barbell Squat" loading="lazy">
+          </div>
+          <h3>Barbell Squat</h3>
+          <p>Bacak &middot; 4 Set x 8 Tekrar</p>
+        </a>
+        <a href="hareketler.html" class="onizleme-karti">
+          <div class="onizleme-resim">
+            <img src="img/lat-pulldown.jpg" alt="Lat Pulldown" loading="lazy">
+          </div>
+          <h3>Lat Pulldown</h3>
+          <p>Sırt &middot; 4 Set x 10-12 Tekrar</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 FitOl &middot; Yasin Sarıkulak &middot; BLM2537 Dönem Projesi</p>
+  </footer>
+
+  <script src="js/ortak.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

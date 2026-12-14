@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayıt Ol</title>
+  <link rel="stylesheet" href="css/still.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.svg" alt="FitOl logosu" width="150">
+    <h1>FitOl Uygulaması</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="programlar.html">Programlarım</a></li>
+        <li><a href="hareketler.html">Egzersizler</a></li>
+        <li><a href="program-ekle.html">Program Oluştur</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="kutu">
+      <h2>Kayıt Ol</h2>
+      <p>Hesap oluşturun, antrenman programınız size özel kaydedilsin.</p>
+
+      <form id="kayit-formu" class="alt-alta-form" novalidate>
+        <div class="form-grup">
+          <label for="ad">Ad Soyad</label>
+          <input type="text" id="ad">
+          <span class="hata" id="ad-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="kullanici">Kullanıcı adı</label>
+          <input type="text" id="kullanici">
+          <span class="hata" id="kullanici-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="sifre">Şifre</label>
+          <input type="password" id="sifre">
+          <span class="hata" id="sifre-hata"></span>
+        </div>
+
+        <div class="form-grup">
+          <label for="sifre2">Şifre tekrar</label>
+          <input type="password" id="sifre2">
+          <span class="hata" id="sifre2-hata"></span>
+        </div>
+
+        <button type="submit" class="buton">Kayıt Ol</button>
+      </form>
+
+      <p class="not">Bu proje bir ders çalışmasıdır, bilgiler yalnızca bu tarayıcıda saklanır. Gerçek şifrenizi kullanmayın.</p>
+      <p>Zaten hesabınız var mı? <a href="giris.html">Giriş yapın</a></p>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 FitOl &middot; Yasin Sarıkulak &middot; BLM2537 Dönem Projesi</p>
+  </footer>
+
+
+  <script src="js/ortak.js"></script>
+  <script src="js/kayit.js"></script>
+</body>
+</html>
