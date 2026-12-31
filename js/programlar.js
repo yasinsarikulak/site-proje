@@ -1,7 +1,4 @@
-// Programlarım sayfası: egzersizleri listeler, düzenler ve siler.
-// Ortak fonksiyonlar ortak.js dosyasında.
 
-// Giriş yapılmadıysa giriş sayfasına yönlendir
 girisZorunlu();
 
 var tablo = document.getElementById("program-listesi");
@@ -12,10 +9,9 @@ var iptalButonu = document.getElementById("iptal-butonu");
 
 var program = programOku();
 
-// Şu an düzenlenen egzersizin id'si (yoksa null)
 var duzenlenenId = null;
 
-// Kas grubu adı (programda kayıtlı) -> görseldeki katman adı
+
 var kasAnahtarlari = {
   "Göğüs": "gogus",
   "Omuz": "omuz",
@@ -25,13 +21,11 @@ var kasAnahtarlari = {
   "Sırt": "sirt"
 };
 
-// Kas haritasında şu an seçili gün ("Tüm Hafta" ya da bir gün adı)
 var seciliGun = "Tüm Hafta";
 var gunler = ["Tüm Hafta", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
 var gunButonlari = document.getElementById("gun-butonlari");
 var kasOzet = document.getElementById("kas-ozet");
 
-// Seçili güne göre çalışan kasları kırmızı gösterir
 function kaslariGoster() {
   var calisan = [];
 
@@ -39,7 +33,6 @@ function kaslariGoster() {
     if (seciliGun == "Tüm Hafta" || program[i].gun == seciliGun) {
       var kas = program[i].kas;
 
-      // Eski kayıtlarda kas bilgisi yoksa egzersiz adından bul
       if (kas == undefined) {
         kas = kasGrubuBul(program[i].ad);
       }
@@ -50,7 +43,7 @@ function kaslariGoster() {
     }
   }
 
-  // Her kas katmanını aç ya da kapat
+
   var katmanlar = document.querySelectorAll(".kas-katman");
 
   for (var j = 0; j < katmanlar.length; j++) {
@@ -64,7 +57,6 @@ function kaslariGoster() {
     }
   }
 
-  // Altına çalışan kas gruplarını yaz
   if (calisan.length == 0) {
     kasOzet.textContent = seciliGun + " için egzersiz yok.";
   } else {
@@ -72,7 +64,6 @@ function kaslariGoster() {
   }
 }
 
-// Gün butonuna basılınca çalışır
 function gunSec(gun) {
   seciliGun = gun;
 
@@ -88,24 +79,20 @@ function gunSec(gun) {
   kaslariGoster();
 }
 
-// Gün butonlarını oluştur
 for (var g = 0; g < gunler.length; g++) {
   gunButonlari.appendChild(butonOlustur(gunler[g], "gun-butonu", gunler[g], gunSec));
 }
 
-// Tabloyu yeniden çizer (Düzenle ve Sil butonlarıyla birlikte) ve kas haritasını günceller
 function tabloyuYenile() {
   listeyiCiz(tablo, program, bosSatir, egzersizSil, egzersizDuzenle);
   kaslariGoster();
 }
 
-// Düzenleme formunu gizler
 function formuKapat() {
   duzenleKutusu.className = "kutu gizli";
   duzenlenenId = null;
 }
 
-// SİLME: Sil butonuna basılınca çalışır
 function egzersizSil(id) {
   var onay = confirm("Bu egzersizi silmek istiyor musunuz?");
 
@@ -113,7 +100,6 @@ function egzersizSil(id) {
     return;
   }
 
-  // Silinecek egzersiz hariç diğerlerini yeni listeye koy
   var yeniListe = [];
   for (var i = 0; i < program.length; i++) {
     if (program[i].id != id) {
@@ -124,7 +110,7 @@ function egzersizSil(id) {
   program = yeniListe;
   programKaydet(program);
 
-  // Silinen egzersiz düzenleniyorsa formu kapat
+
   if (duzenlenenId == id) {
     formuKapat();
   }
@@ -132,7 +118,7 @@ function egzersizSil(id) {
   tabloyuYenile();
 }
 
-// GÜNCELLEME 1. adım: Düzenle butonuna basılınca egzersiz bilgileri forma doldurulur
+
 function egzersizDuzenle(id) {
   for (var i = 0; i < program.length; i++) {
     if (program[i].id == id) {
@@ -148,7 +134,7 @@ function egzersizDuzenle(id) {
   duzenleKutusu.scrollIntoView();
 }
 
-// GÜNCELLEME 2. adım: Kaydet butonuna basılınca egzersiz güncellenir
+
 duzenleFormu.addEventListener("submit", function (olay) {
   olay.preventDefault();
 
@@ -167,9 +153,7 @@ duzenleFormu.addEventListener("submit", function (olay) {
   formuKapat();
 });
 
-// İptal butonu formu kapatır
 iptalButonu.addEventListener("click", formuKapat);
 
-// Sayfa açılınca tabloyu çiz ve "Tüm Hafta" butonunu seç
 tabloyuYenile();
 gunSec("Tüm Hafta");
