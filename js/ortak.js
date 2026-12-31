@@ -1,8 +1,4 @@
-// Ortak fonksiyonlar: tüm sayfalar bu dosyayı kullanıyor.
 
-// ---------- Kullanıcı işlemleri ----------
-
-// Kayıtlı kullanıcıları localStorage'dan okur
 function kullanicilariOku() {
   var veri = localStorage.getItem("fitolKullanicilar");
 
@@ -13,12 +9,10 @@ function kullanicilariOku() {
   return JSON.parse(veri);
 }
 
-// Kullanıcı listesini localStorage'a kaydeder
 function kullanicilariKaydet(liste) {
   localStorage.setItem("fitolKullanicilar", JSON.stringify(liste));
 }
 
-// Kullanıcı adına göre kullanıcıyı bulur, yoksa null döndürür
 function kullaniciBul(kullaniciAdi) {
   var liste = kullanicilariOku();
 
@@ -31,39 +25,32 @@ function kullaniciBul(kullaniciAdi) {
   return null;
 }
 
-// Şu an giriş yapmış kullanıcının adını döndürür (kimse yoksa null)
 function aktifKullanici() {
   return localStorage.getItem("fitolAktif");
 }
 
-// Giriş yapar: kullanıcı adı "aktif kullanıcı" olarak saklanır
 function girisYap(kullaniciAdi) {
   localStorage.setItem("fitolAktif", kullaniciAdi);
 }
 
-// Çıkış yapar ve giriş sayfasına gider
 function cikisYap() {
   localStorage.removeItem("fitolAktif");
   window.location.href = "giris.html";
 }
 
-// Giriş yapılmadıysa giriş sayfasına gönderir
 function girisZorunlu() {
   if (aktifKullanici() == null) {
     window.location.href = "giris.html";
   }
 }
 
-// ---------- Menü ----------
 
-// Menüye bir bağlantı ekler
 function menuLinkiEkle(liste, yazi, adres) {
   var li = document.createElement("li");
   var a = document.createElement("a");
   a.textContent = yazi;
   a.href = adres;
 
-  // Açık olan sayfanın bağlantısını vurgula
   if (window.location.href.indexOf(adres) != -1) {
     a.className = "aktif";
   }
@@ -73,7 +60,6 @@ function menuLinkiEkle(liste, yazi, adres) {
   return a;
 }
 
-// Menünün sonuna giriş durumuna göre bağlantıları ekler
 function menuyuGuncelle() {
   var liste = document.querySelector("header nav ul");
 
@@ -107,16 +93,12 @@ function menuyuGuncelle() {
   }
 }
 
-// ---------- Form yardımcısı ----------
 
-// Bir alanın altına hata mesajı yazar
 function hataYaz(hataId, mesaj) {
   document.getElementById(hataId).textContent = mesaj;
 }
 
-// ---------- Program verileri (her kullanıcının kendi programı) ----------
 
-// Her egzersizin hedef kas grubu (egzersiz seçilince otomatik belirlenir)
 var kasGruplari = {
   "Barbell Bench Press": "Göğüs",
   "Lat Pulldown": "Sırt",
@@ -131,12 +113,11 @@ var kasGruplari = {
   "Crunch": "Karın"
 };
 
-// Egzersiz adına göre kas grubunu döndürür
 function kasGrubuBul(egzersizAdi) {
   return kasGruplari[egzersizAdi];
 }
 
-// Programın saklanacağı anahtar, kullanıcı adına göre değişir
+
 function programAnahtari() {
   var kullanici = aktifKullanici();
 
@@ -158,21 +139,18 @@ function programOku() {
   return JSON.parse(veri);
 }
 
-// Egzersiz listesini giriş yapan kullanıcı için kaydeder
 function programKaydet(liste) {
   localStorage.setItem(programAnahtari(), JSON.stringify(liste));
 }
 
-// ---------- Tablo işlemleri ----------
 
-// Satıra bir hücre (td) ekler
 function hucreEkle(satir, metin) {
   var hucre = document.createElement("td");
   hucre.textContent = metin;
   satir.appendChild(hucre);
 }
 
-// Tıklanınca fonksiyonu çalıştıran bir buton oluşturur
+
 function butonOlustur(yazi, sinif, id, fonksiyon) {
   var buton = document.createElement("button");
   buton.textContent = yazi;
@@ -183,8 +161,7 @@ function butonOlustur(yazi, sinif, id, fonksiyon) {
   return buton;
 }
 
-// Bir egzersiz için tablo satırı oluşturur.
-// silFonk ve duzenleFonk verilirse satırın sonuna Düzenle ve Sil butonları eklenir.
+
 function satirOlustur(egzersiz, silFonk, duzenleFonk) {
   var satir = document.createElement("tr");
 
@@ -204,7 +181,7 @@ function satirOlustur(egzersiz, silFonk, duzenleFonk) {
   return satir;
 }
 
-// Listeyi tabloya yazar. Liste boşsa "henüz egzersiz yok" satırını gösterir
+
 function listeyiCiz(tablo, liste, bosSatir, silFonk, duzenleFonk) {
   tablo.innerHTML = "";
 
