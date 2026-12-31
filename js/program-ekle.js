@@ -1,5 +1,4 @@
 
-// Giriş yapılmadıysa giriş sayfasına yönlendir
 girisZorunlu();
 
 var form = document.getElementById("egzersiz-formu");
