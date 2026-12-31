@@ -1,5 +1,4 @@
-// Giriş Yap sayfası: kullanıcı adı ve şifreyi kontrol eder.
-// Ortak fonksiyonlar ortak.js dosyasında.
+
 
 var form = document.getElementById("giris-formu");
 
@@ -13,7 +12,6 @@ form.addEventListener("submit", function (olay) {
 
   var uye = kullaniciBul(kullanici);
 
-  // Kullanıcı yoksa veya şifre yanlışsa aynı mesajı göster
   if (uye == null || uye.sifre != sifre) {
     hataYaz("giris-hata", "Kullanıcı adı veya şifre hatalı.");
   } else {
