@@ -8,7 +8,7 @@ BLM2537 Ağ Tabanlı Programlamaya Giriş dersi dönem projesidir (2026-2027 Gü
 | **Öğrenci No** | 25290656 |
 | **GitHub kullanıcı adı** | [yasinsarikulak](https://github.com/yasinsarikulak) |
 | **GitHub deposu** | https://github.com/yasinsarikulak/site-proje |
-| **Google Drive klasörü** | https://drive.google.com/drive/folders/1S5-mZc8eherCigopKaruzZIx2WR__dZD?usp=drive_link |
+| **Google Drive klasörü** | |
 
 ## Proje Hakkında
 
